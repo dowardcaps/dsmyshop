@@ -7,6 +7,7 @@ import {
   FileBarChart,
   Settings,
   TrendingUp,
+  Wrench,
   type LucideIcon,
 } from "lucide-react";
 
@@ -26,5 +27,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { title: "Inventory", href: "/inventory", icon: Boxes },
   { title: "Calendar", href: "/calendar", icon: CalendarDays },
   { title: "Reports", href: "/reports", icon: FileBarChart },
+  // Covers /tools and the embedded /tools/<slug> pages (prefix match keeps it highlighted).
+  { title: "Tools", href: "/tools", icon: Wrench },
   { title: "Settings", href: "/settings", icon: Settings },
 ];

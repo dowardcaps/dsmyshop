@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
 
@@ -54,15 +55,27 @@ export function ToolsBrowser() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {tools.map((tool) => (
             <Link key={tool.slug} href={`/tools/${tool.slug}`} className="group rounded-xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
-              <Card className="h-full transition-colors group-hover:border-primary/40 group-hover:bg-accent/40">
-                <CardHeader>
+              <Card className="h-full gap-0 overflow-hidden py-0 transition-colors group-hover:border-primary/40">
+                {/* App preview */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b bg-muted">
+                  <Image
+                    src={tool.preview}
+                    alt={`${tool.title} preview`}
+                    fill
+                    unoptimized
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
+
+                <CardHeader className="pt-4">
                   <CardTitle className="flex items-start justify-between gap-3">
                     <span>{tool.title}</span>
                     <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </CardTitle>
                   <CardDescription>{tool.description}</CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="pb-5 pt-3">
                   <span className="inline-flex rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">{tool.category}</span>
                 </CardContent>
               </Card>

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { ToolsNav } from "@/components/layout/tools-nav";
 import { NAV_ITEMS, type NavItem } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
@@ -48,8 +47,6 @@ export function NavLinks({ onNavigate }: NavLinksProps) {
       {NAV_ITEMS.map((item) => (
         <NavLink key={item.href} item={item} onNavigate={onNavigate} />
       ))}
-      <div role="separator" className="mx-3 my-2 border-t" />
-      <ToolsNav onNavigate={onNavigate} />
     </nav>
   );
 }

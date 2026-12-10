@@ -8,6 +8,8 @@ export interface ToolItem {
   href: string;
   description: string;
   category: ToolCategory;
+  /** Preview image shown on the card. Lives in /public/tool-previews (swap the file for a real screenshot). */
+  preview: string;
   /** Local-only tool: hidden in production, because "localhost" there is the visitor's own computer. */
   devOnly?: boolean;
 }
@@ -19,6 +21,7 @@ const ALL_TOOLS: readonly ToolItem[] = [
     href: "https://dsuploads.vercel.app/api/admin",
     description: "Upload and manage files, assets, and admin data.",
     category: "Uploads",
+    preview: "/tool-previews/uploads.svg",
   },
   {
     slug: "photocollage",
@@ -26,6 +29,7 @@ const ALL_TOOLS: readonly ToolItem[] = [
     href: "https://dsphotocollage.vercel.app",
     description: "Combine multiple photos into a single collage.",
     category: "Design",
+    preview: "/tool-previews/photocollage.svg",
   },
   {
     slug: "rushidpacks",
@@ -33,6 +37,7 @@ const ALL_TOOLS: readonly ToolItem[] = [
     href: "https://dsrushidpacks.vercel.app/",
     description: "Generate and print ID card packs in bulk.",
     category: "ID",
+    preview: "/tool-previews/rushidpacks.svg",
   },
   {
     slug: "resumetemp",
@@ -40,6 +45,7 @@ const ALL_TOOLS: readonly ToolItem[] = [
     href: "https://dsresumetemp.vercel.app/",
     description: "Browse and fill professional resume templates.",
     category: "Documents",
+    preview: "/tool-previews/resumetemp.svg",
   },
   {
     slug: "unitconverter",
@@ -47,6 +53,7 @@ const ALL_TOOLS: readonly ToolItem[] = [
     href: "https://dsunitconverter.vercel.app/",
     description: "Convert between units of length, weight, area and more.",
     category: "Calculators",
+    preview: "/tool-previews/unitconverter.svg",
   },
   {
     slug: "bgremover",
@@ -55,6 +62,7 @@ const ALL_TOOLS: readonly ToolItem[] = [
     href: "http://localhost:3001/",
     description: "Remove image backgrounds locally. (Dev only: run it on port 3001.)",
     category: "Design",
+    preview: "/tool-previews/bgremover.svg",
     devOnly: true,
   },
 ];
