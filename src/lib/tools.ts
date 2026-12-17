@@ -55,6 +55,14 @@ const ALL_TOOLS: readonly ToolItem[] = [
     category: "Calculators",
     preview: "/tool-previews/unit-converter.png",
   },
+   {
+    slug: "filequeue",
+    title: "File Queue",
+    href: "https://dsfile-queue.vercel.app/",
+    description: "It queue files more easily.",
+    category: "Documents",
+    preview: "/tool-previews/files-queue.png",
+  },
 ];
 
 const IS_PRODUCTION = process.env.NODE_ENV === "production";
