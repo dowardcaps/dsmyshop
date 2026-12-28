@@ -33,6 +33,8 @@ interface ConfirmDeleteButtonProps {
   /** Disables the button, e.g. when the record is in use. `disabledReason` becomes its tooltip. */
   disabled?: boolean;
   disabledReason?: string;
+  /** Extra classes for the dialog, e.g. a page theme (the dialog is portalled out of the page). */
+  dialogClassName?: string;
 }
 
 export function ConfirmDeleteButton({
@@ -46,6 +48,7 @@ export function ConfirmDeleteButton({
   iconOnly = false,
   disabled = false,
   disabledReason,
+  dialogClassName,
 }: ConfirmDeleteButtonProps) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -80,7 +83,7 @@ export function ConfirmDeleteButton({
           {iconOnly ? null : "Delete"}
         </Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className={dialogClassName}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>

@@ -83,6 +83,7 @@ model User {
   inventoryItems     InventoryItem[]
   shopDays           ShopDay[]
   gcashBalanceChecks GcashBalanceCheck[]
+  gcashAccounts      GcashAccount[]
   reimbursements     Reimbursement[]
   employees          Employee[]
   salaryPeriods      SalaryPeriod[]
@@ -509,4 +510,36 @@ model FixedExpense {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, startMonth])
+}
+
+/// A GCash account whose monthly free kiosk (over-the-counter) cash-in limit is being tracked.
+model GcashAccount {
+  id           String   @id @default(cuid())
+  userId       String
+  name         String
+  /// 11 digits, 09XXXXXXXXX.
+  mobileNumber String
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cashIns GcashCashIn[]
+
+  @@unique([userId, mobileNumber])
+}
+
+/// One kiosk cash-in. Separate from GcashTransaction: it never touches sales or the wallet balance.
+model GcashCashIn {
+  id         String   @id @default(cuid())
+  accountId  String
+  cashInDate DateTime @db.Date
+  amount     Decimal  @db.Decimal(12, 2)
+  notes      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  account GcashAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId, cashInDate])
 }
