@@ -63,6 +63,14 @@ const ALL_TOOLS: readonly ToolItem[] = [
     category: "Documents",
     preview: "/tool-previews/files-queue.png",
   },
+     {
+    slug: "tarpapel",
+    title: "Tarpapel Maker",
+    href: "https://dstarpapel.vercel.app/",
+    description: "Upload an image, set any size, and print it or save it as a PDF, on one page or tiled across multiple sheets for easy assembly.",
+    category: "Documents",
+    preview: "/tool-previews/tarpapel.png",
+  },
 ];
 
 const IS_PRODUCTION = process.env.NODE_ENV === "production";
