@@ -68,6 +68,7 @@ export default async function RecordsPage({
 
   const actions = (
     <>
+      <RecordsTabs active={tab} />
       {tab === "expenses" ? (
         <Button asChild variant="outline">
           <Link href="/expenses/categories">
@@ -255,21 +256,15 @@ export default async function RecordsPage({
   }
 
   return (
-    <div
-      className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-hidden"
-      data-testid="records-shell"
-    >
-      <RecordsTabs active={tab} />
-      {/* The table area uses all the room that is left and scrolls on its own. */}
-      <div className="min-w-0 flex-1 space-y-5 p-4 sm:p-6 lg:min-h-0 lg:overflow-y-auto">
-        <PageHeader
-          title="Records"
-          description="Sales, GCash, expenses, debts, excess money, short, reimbursements and salary. One set of filters for all of them."
-          actions={actions}
-        />
-        {bar}
-        {panel}
-      </div>
+    // Uses the full width next to the app's side menu and scrolls on its own.
+    <div className="min-h-0 min-w-0 flex-1 space-y-5 overflow-y-auto p-4 sm:p-6" data-testid="records-shell">
+      <PageHeader
+        title="Records"
+        description="Sales, GCash, expenses, debts, excess money, short, reimbursements and salary. One set of filters for all of them."
+        actions={actions}
+      />
+      {bar}
+      {panel}
     </div>
   );
 }
